@@ -3,9 +3,10 @@
 An offline English–English, English–Vietnamese and Vietnamese–English learner's dictionary for Windows and macOS, built from open data.
 Từ điển Anh–Anh, Anh–Việt, Việt–Anh dùng offline trên Windows và macOS, dựng hoàn toàn từ dữ liệu mở.
 
-**Download / Tải về:** [latest release](../../releases/latest) — Windows installer (`…_x64-setup.exe`, Windows 10/11 64-bit)
-or macOS disk image (`…_universal.dmg`, macOS 10.13 or later, Apple Silicon and Intel).
-Bộ cài Windows hoặc file `.dmg` cho Mac (chạy trên cả Mac chip M lẫn Mac Intel).
+**Download / Tải về:** Windows installer (`…_x64-setup.exe`, Windows 10/11 64-bit) in the [latest release](../../releases/latest);
+macOS disk image (`ECALD_0.2.0_universal.dmg`, macOS 10.13 or later, Apple Silicon and Intel) in [release 0.2.0](../../releases/tag/v0.2.0)
+until a newer Mac build is published.
+Bộ cài Windows ở bản phát hành mới nhất; file `.dmg` cho Mac (chạy trên cả Mac chip M lẫn Mac Intel) hiện ở bản 0.2.0.
 
 The installers are not code-signed yet. On Windows, if SmartScreen warns, choose *More info › Run anyway*. On a Mac, the first
 time macOS blocks the app: open *System Settings › Privacy & Security* and click *Open Anyway* (the release notes cover the

@@ -4,7 +4,7 @@
   import { APP_NAME, t, ui } from "./i18n.svelte";
   import type { DbStatus, Source } from "./types";
   import Badge from "./Badge.svelte";
-  import { APP_STORE_URL, PLAY_STORE_URL, DESKTOP_DOWNLOAD, DESKTOP_RELEASES, DMG_SIZE, IS_ANDROID, IS_IOS, IS_NATIVE, IS_WEB, SETUP_SIZE, SITE_HOME, devicePlatform, openExternalUrl } from "./platform";
+  import { APP_STORE_URL, PLAY_STORE_URL, DESKTOP_DOWNLOAD, MAC_DOWNLOAD, DESKTOP_RELEASES, DMG_SIZE, IS_ANDROID, IS_IOS, IS_NATIVE, IS_WEB, SETUP_SIZE, SITE_HOME, devicePlatform, openExternalUrl } from "./platform";
   import Icon from "./Icon.svelte";
 
   let { sources, status, logo }: { sources: Source[]; status: DbStatus; logo: string } = $props();
@@ -132,9 +132,9 @@
           title: "Pronunciation",
           body: [
             "IPA comes from Wiktionary: UK = Received Pronunciation, US = General American. If Wiktionary has no UK transcription, the one from ECDICT is converted to IPA and shown as UK (ECDICT transcriptions are British-style, so they are never shown as US).",
-            "Audio uses the Windows text-to-speech voices installed on your computer; the dictionary has no audio recordings. If no British voice is installed, the UK button uses an American voice.",
+            "Audio uses the text-to-speech voices installed on your computer (Windows or macOS); the dictionary has no audio recordings. If no British voice is installed, the UK button uses an American voice.",
           ],
-          from: "Wiktionary · ECDICT · Windows voices",
+          from: "Wiktionary · ECDICT · computer voices",
         },
         {
           id: "vi",
@@ -392,9 +392,9 @@
           title: "Phát âm",
           body: [
             "Phiên âm IPA lấy từ Wiktionary: UK theo giọng chuẩn Anh (RP), US theo giọng Mỹ phổ thông (GA). Khi Wiktionary không có phiên âm UK thì dùng phiên âm của ECDICT, đổi sang ký hiệu IPA và chỉ ghi là UK (phiên âm ECDICT theo kiểu Anh nên không bao giờ ghi là US).",
-            "Âm thanh dùng giọng đọc máy (TTS) cài sẵn trong Windows; từ điển không có file ghi âm. Nếu máy chưa cài giọng Anh-Anh, nút UK sẽ đọc bằng giọng Mỹ.",
+            "Âm thanh dùng giọng đọc máy (TTS) cài sẵn trên máy tính (Windows hoặc macOS); từ điển không có file ghi âm. Nếu máy chưa cài giọng Anh-Anh, nút UK sẽ đọc bằng giọng Mỹ.",
           ],
-          from: "Wiktionary · ECDICT · giọng đọc Windows",
+          from: "Wiktionary · ECDICT · giọng đọc của máy",
         },
         {
           id: "vi",
@@ -656,7 +656,7 @@
               <div class="app-body">
                 <div class="app-head"><h4>{c.dl.mac}</h4>{#if onMac}<span class="mine-tag">{c.dl.yours}</span>{/if}</div>
                 <p class="meta">{c.dl.macMeta.replace("{size}", DMG_SIZE)}</p>
-                <a class="btn primary get" href={DESKTOP_DOWNLOAD} target="_blank" rel="noopener"><Icon name="download" size={16} /> {c.dl.macBtn}</a>
+                <a class="btn primary get" href={MAC_DOWNLOAD} target="_blank" rel="noopener"><Icon name="download" size={16} /> {c.dl.macBtn}</a>
                 <p class="small">{c.dl.macFile}</p>
                 <details class="how">
                   <summary>{c.dl.macHow}</summary>
