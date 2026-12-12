@@ -4,7 +4,7 @@
   import { APP_NAME, t, ui } from "./i18n.svelte";
   import type { DbStatus, Source } from "./types";
   import Badge from "./Badge.svelte";
-  import { APP_STORE_URL, PLAY_STORE_URL, DESKTOP_DOWNLOAD, MAC_DOWNLOAD, DESKTOP_RELEASES, DMG_SIZE, IS_ANDROID, IS_IOS, IS_NATIVE, IS_WEB, SETUP_SIZE, SITE_HOME, devicePlatform, openExternalUrl } from "./platform";
+  import { APP_STORE_URL, PLAY_STORE_URL, DESKTOP_DOWNLOAD, DESKTOP_RELEASES, DMG_SIZE, IS_ANDROID, IS_IOS, IS_NATIVE, IS_WEB, SETUP_SIZE, SITE_HOME, devicePlatform, openExternalUrl } from "./platform";
   import Icon from "./Icon.svelte";
 
   let { sources, status, logo }: { sources: Source[]; status: DbStatus; logo: string } = $props();
@@ -656,7 +656,7 @@
               <div class="app-body">
                 <div class="app-head"><h4>{c.dl.mac}</h4>{#if onMac}<span class="mine-tag">{c.dl.yours}</span>{/if}</div>
                 <p class="meta">{c.dl.macMeta.replace("{size}", DMG_SIZE)}</p>
-                <a class="btn primary get" href={MAC_DOWNLOAD} target="_blank" rel="noopener"><Icon name="download" size={16} /> {c.dl.macBtn}</a>
+                <a class="btn primary get" href={DESKTOP_DOWNLOAD} target="_blank" rel="noopener"><Icon name="download" size={16} /> {c.dl.macBtn}</a>
                 <p class="small">{c.dl.macFile}</p>
                 <details class="how">
                   <summary>{c.dl.macHow}</summary>

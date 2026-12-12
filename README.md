@@ -3,10 +3,9 @@
 An offline English–English, English–Vietnamese and Vietnamese–English learner's dictionary for Windows and macOS, built from open data.
 Từ điển Anh–Anh, Anh–Việt, Việt–Anh dùng offline trên Windows và macOS, dựng hoàn toàn từ dữ liệu mở.
 
-**Download / Tải về:** Windows installer (`…_x64-setup.exe`, Windows 10/11 64-bit) in the [latest release](../../releases/latest);
-macOS disk image (`ECALD_0.2.0_universal.dmg`, macOS 10.13 or later, Apple Silicon and Intel) in [release 0.2.0](../../releases/tag/v0.2.0)
-until a newer Mac build is published.
-Bộ cài Windows ở bản phát hành mới nhất; file `.dmg` cho Mac (chạy trên cả Mac chip M lẫn Mac Intel) hiện ở bản 0.2.0.
+**Download / Tải về:** in the [latest release](../../releases/latest): Windows installer (`…_x64-setup.exe`, Windows 10/11 64-bit)
+and macOS disk image (`…_universal.dmg`, macOS 10.13 or later, Apple Silicon and Intel).
+Bộ cài Windows và file `.dmg` cho Mac (chạy trên cả Mac chip M lẫn Mac Intel) đều ở bản phát hành mới nhất.
 
 The installers are not code-signed yet. On Windows, if SmartScreen warns, choose *More info › Run anyway*. On a Mac, the first
 time macOS blocks the app: open *System Settings › Privacy & Security* and click *Open Anyway* (the release notes cover the
@@ -43,7 +42,7 @@ See [`LICENSE`](LICENSE). In short:
 
 ## Building from source
 
-Requirements: Python 3.12, Node.js, Rust (stable), Windows. (The macOS disk image is built on a Mac; its build steps are not documented here yet.)
+Requirements: Python 3.12, Node.js, Rust (stable), Windows (installer) or macOS (disk image).
 
 ```bash
 python pipeline/fetch.py          # download the open sources (checksums in pipeline/sources.lock)
@@ -55,6 +54,14 @@ python pipeline/pack.py           # quality gate + data pack
 python pipeline/pack.py --license-txt
 npm --prefix app install
 npm --prefix app run tauri build  # NSIS installer in app/src-tauri/target/release/bundle/nsis/
+```
+
+On a Mac (Xcode command line tools, plus `rustup target add aarch64-apple-darwin x86_64-apple-darwin`), with
+`data/build/dict-core.sqlite` in place:
+
+```bash
+npm --prefix app run tauri build -- --target universal-apple-darwin --bundles dmg
+# → app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/; rename to ECALD_<version>_universal.dmg
 ```
 
 The AI learner layer (`pipeline/enrich.py run`) needs the Antigravity CLI (`agy`) with access to Gemini. If you skip it, the
